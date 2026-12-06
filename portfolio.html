@@ -2,6 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      const siteHome = new URL('index.html', location.href);
+      const referringPage = document.referrer ? new URL(document.referrer) : null;
+      const arrivedFromSite = referringPage &&
+        referringPage.origin === siteHome.origin &&
+        referringPage.pathname.startsWith(new URL('.', siteHome).pathname);
+      if (!arrivedFromSite) location.replace(siteHome.href);
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>My Learning Journey — Digital Storytelling</title>
     <meta
