@@ -1,0 +1,90 @@
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: fade-out 0.18s ease both;
+}
+::view-transition-new(root) {
+  animation: fade-in 0.27s ease both;
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0.92;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro > * {
+    animation: enter 0.65s backwards;
+  }
+  .intro h1 {
+    animation-delay: 0.03s;
+  }
+  .intro h2 {
+    animation-delay: 0.09s;
+  }
+  .intro .tagline {
+    animation-delay: 0.14s;
+  }
+  .intro-copy {
+    animation-delay: 0.18s;
+  }
+  .intro .actions {
+    animation-delay: 0.22s;
+  }
+  .week-card,
+  .chapter-card,
+  .button,
+  .card-art img,
+  .chapter-card img,
+  .card-link svg,
+  .still-controls button,
+  .text-link {
+    transition:
+      transform 0.3s,
+      border-color 0.3s,
+      background 0.3s,
+      color 0.3s,
+      box-shadow 0.3s;
+  }
+  .week-track a {
+    transition:
+      border-color 0.25s,
+      color 0.25s;
+  }
+  @media (hover: hover) {
+    .week-card:hover {
+      transform: translateY(-4px);
+    }
+    .chapter-card:hover img,
+    .week-card:hover .card-art img {
+      transform: scale(1.035);
+    }
+    .week-card:hover .card-link svg {
+      transform: translateX(3px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
